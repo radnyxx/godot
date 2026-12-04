@@ -1,0 +1,132 @@
+[gd_scene format=3 uid="uid://dko08qssgyikr"]
+
+[ext_resource type="PackedScene" uid="uid://bt3osdb7dghwv" path="res://player.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://bn70c6dklteeo" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bgcdgsxbo16pr" path="res://eye.tscn" id="2_h2yge"]
+[ext_resource type="Script" uid="uid://3l54wl062kbj" path="res://sphere_emitter.gd" id="4_1bvp3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_62ckb"]
+size = Vector3(24, 1, 24)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_62ckb"]
+size = Vector3(24, 1, 24)
+
+[sub_resource type="BoxMesh" id="BoxMesh_6u2wa"]
+size = Vector3(10.25, 4, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8t0j3"]
+size = Vector3(10.25, 4, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0mec8"]
+size = Vector3(10.25, 4, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tubsu"]
+size = Vector3(10.25, 4, 0.8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vdb1b"]
+size = Vector3(0.8, 4, 10.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mprnl"]
+size = Vector3(0.8, 4, 10.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xitq8"]
+size = Vector3(0.8, 4, 10.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ooijb"]
+size = Vector3(0.8, 4, 10.25)
+
+[sub_resource type="Environment" id="Environment_62ckb"]
+glow_enabled = true
+glow_intensity = 1.1
+glow_bloom = 0.12
+glow_hdr_threshold = 0.85
+adjustment_contrast = 1.015
+
+[node name="Main" type="Node3D" unique_id=1871728293]
+script = ExtResource("1_h2yge")
+
+[node name="floor" type="StaticBody3D" parent="." unique_id=1642262458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="floor" unique_id=1476704474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_62ckb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="floor" unique_id=1435665446]
+shape = SubResource("BoxShape3D_62ckb")
+
+[node name="walls" type="Node3D" parent="." unique_id=599741295]
+
+[node name="W-north" type="StaticBody3D" parent="walls" unique_id=1662943793]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/W-north" unique_id=850170910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.875, 2, 0)
+mesh = SubResource("BoxMesh_6u2wa")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/W-north" unique_id=800205304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.875, 2, 0)
+shape = SubResource("BoxShape3D_8t0j3")
+
+[node name="W-south" type="StaticBody3D" parent="walls" unique_id=1331292794]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/W-south" unique_id=1137558990]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.875, 2, 0)
+mesh = SubResource("BoxMesh_0mec8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/W-south" unique_id=657615289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.875, 2, 0)
+shape = SubResource("BoxShape3D_tubsu")
+
+[node name="W-east" type="StaticBody3D" parent="walls" unique_id=914009425]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/W-east" unique_id=1929200453]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6.875)
+mesh = SubResource("BoxMesh_vdb1b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/W-east" unique_id=21945244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -6.875)
+shape = SubResource("BoxShape3D_mprnl")
+
+[node name="W-west" type="StaticBody3D" parent="walls" unique_id=1100467733]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="walls/W-west" unique_id=1577646063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 6.875)
+mesh = SubResource("BoxMesh_xitq8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="walls/W-west" unique_id=1484060540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 6.875)
+shape = SubResource("BoxShape3D_ooijb")
+
+[node name="Player" parent="." unique_id=798065184 instance=ExtResource("1_0xm2m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, 6)
+
+[node name="eye" parent="." unique_id=9626431 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=640674621]
+light_energy = 0.9
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1777518402]
+environment = SubResource("Environment_62ckb")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=593117544]
+
+[node name="DarknessOverlay" type="ColorRect" parent="UI" unique_id=1421764086]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.019607844, 0.019607844, 0.02745098, 0)
+
+[node name="StatusLabel" type="Label" parent="UI" unique_id=1938855796]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 64.0
+offset_bottom = 49.0
+theme_override_font_sizes/font_size = 22
+
+[node name="SphereEmitter" type="Node3D" parent="." unique_id=205394770]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+script = ExtResource("4_1bvp3")

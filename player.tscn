@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bt3osdb7dghwv"]
+
+[ext_resource type="Script" uid="uid://ls71chn4o62j" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://o2s8e054on4q" path="res://camera_3d.gd" id="2_onrkg"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_player"]
+size = Vector3(0.8, 1.6, 0.8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_player"]
+size = Vector3(0.8, 1.6, 0.8)
+
+[node name="Player" type="CharacterBody3D" unique_id=798065184]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_4flbx")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=831482700]
+transform = Transform3D(1, 0, 0, 0, 0.7880108, 0.6156615, 0, -0.6156615, 0.7880108, 0, 10, 12)
+current = true
+script = ExtResource("2_onrkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1464697776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("BoxMesh_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=258382363]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_player")
+debug_color = Color(1, 0.43529412, 0.6, 0.41960785)

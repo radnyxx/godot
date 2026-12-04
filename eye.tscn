@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bgcdgsxbo16pr"]
+
+[ext_resource type="Script" uid="uid://bqysdx56xleap" path="res://eye.gd" id="1_05vdx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h2yge"]
+size = Vector3(1.6, 1.6, 1.6)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1bvp3"]
+radius = 0.45
+
+[node name="eye" type="Node3D" unique_id=9626431]
+script = ExtResource("1_05vdx")
+
+[node name="Core" type="MeshInstance3D" parent="." unique_id=704451695]
+mesh = SubResource("BoxMesh_h2yge")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=45723753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.8)
+mesh = SubResource("SphereMesh_1bvp3")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1805344516]
